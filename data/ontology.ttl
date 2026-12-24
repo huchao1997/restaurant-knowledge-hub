@@ -1,0 +1,71 @@
+@prefix ex: <https://example.org/restaurant-demo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:RestaurantOntology a owl:Ontology .
+
+ex:Store a owl:Class ; rdfs:label "经营单元"@zh ; rdfs:comment "门店/宴会/酒店/食品工坊"@zh .
+ex:Dish a owl:Class ; rdfs:label "菜品/食品"@zh ; rdfs:comment "可销售的标准品"@zh .
+ex:Ingredient a owl:Class ; rdfs:label "原料"@zh ; rdfs:comment "统一为 kg 的原料主数据"@zh .
+ex:Supplier a owl:Class ; rdfs:label "供应商"@zh ; rdfs:comment "供货主体"@zh .
+ex:Recipe a owl:Class ; rdfs:label "标准配方"@zh ; rdfs:comment "菜品单份原料用量"@zh .
+ex:Sale a owl:Class ; rdfs:label "销售记录"@zh ; rdfs:comment "门店商品日汇总（模拟）"@zh .
+ex:Purchase a owl:Class ; rdfs:label "采购记录"@zh ; rdfs:comment "批次原料采购"@zh .
+ex:Stock a owl:Class ; rdfs:label "库存批次"@zh ; rdfs:comment "门店在手量及到期日"@zh .
+ex:Banquet a owl:Class ; rdfs:label "宴会预订"@zh ; rdfs:comment "已确认未来预订"@zh .
+ex:Device a owl:Class ; rdfs:label "冷链设备"@zh ; rdfs:comment "与经营单元关联的设备"@zh .
+ex:Reading a owl:Class ; rdfs:label "设备观测"@zh ; rdfs:comment "温度观测数据"@zh .
+ex:Campaign a owl:Class ; rdfs:label "营销活动"@zh ; rdfs:comment "营销活动与销售渠道"@zh .
+ex:Policy a owl:Class ; rdfs:label "制度文档"@zh ; rdfs:comment "模拟 SOP 非结构化文档"@zh .
+ex:Rule a owl:Class ; rdfs:label "业务规则"@zh ; rdfs:comment "可配置业务规则；非企业真实制度"@zh .
+ex:Risk a owl:Class ; rdfs:label "异常事件"@zh ; rdfs:comment "规则推理得出的待复核事项"@zh .
+ex:sells a owl:ObjectProperty ; rdfs:label "经营商品"@zh ; rdfs:domain ex:Store ; rdfs:range ex:Dish .
+ex:hasRecipe a owl:ObjectProperty ; rdfs:label "使用配方"@zh ; rdfs:domain ex:Dish ; rdfs:range ex:Recipe .
+ex:requires a owl:ObjectProperty ; rdfs:label "依赖原料"@zh ; rdfs:domain ex:Recipe ; rdfs:range ex:Ingredient .
+ex:supplies a owl:ObjectProperty ; rdfs:label "供应原料"@zh ; rdfs:domain ex:Supplier ; rdfs:range ex:Ingredient .
+ex:atStore a owl:ObjectProperty ; rdfs:label "所属经营单元"@zh ; rdfs:range ex:Store .
+ex:saleOf a owl:ObjectProperty ; rdfs:label "销售商品"@zh ; rdfs:domain ex:Sale ; rdfs:range ex:Dish .
+ex:purchaseOf a owl:ObjectProperty ; rdfs:label "采购原料"@zh ; rdfs:domain ex:Purchase ; rdfs:range ex:Ingredient .
+ex:fromSupplier a owl:ObjectProperty ; rdfs:label "来自供应商"@zh ; rdfs:domain ex:Purchase ; rdfs:range ex:Supplier .
+ex:stockOf a owl:ObjectProperty ; rdfs:label "库存原料"@zh ; rdfs:domain ex:Stock ; rdfs:range ex:Ingredient .
+ex:booksDish a owl:ObjectProperty ; rdfs:label "预订菜品"@zh ; rdfs:domain ex:Banquet ; rdfs:range ex:Dish .
+ex:hasDevice a owl:ObjectProperty ; rdfs:label "拥有设备"@zh ; rdfs:domain ex:Store ; rdfs:range ex:Device .
+ex:observedBy a owl:ObjectProperty ; rdfs:label "来自设备"@zh ; rdfs:domain ex:Reading ; rdfs:range ex:Device .
+ex:governs a owl:ObjectProperty ; rdfs:label "规则来源"@zh ; rdfs:domain ex:Policy ; rdfs:range ex:Rule .
+ex:derivedBy a owl:ObjectProperty ; rdfs:label "由规则推导"@zh ; rdfs:domain ex:Risk ; rdfs:range ex:Rule .
+ex:affects a owl:ObjectProperty ; rdfs:label "影响对象"@zh ; rdfs:domain ex:Risk .
+ex:evidencedBy a owl:ObjectProperty ; rdfs:label "来源证据"@zh ; rdfs:domain ex:Risk .
+ex:attributed_revenue a owl:DatatypeProperty .
+ex:business_type a owl:DatatypeProperty .
+ex:date a owl:DatatypeProperty .
+ex:description a owl:DatatypeProperty .
+ex:device a owl:DatatypeProperty .
+ex:dish a owl:DatatypeProperty .
+ex:dish_qty a owl:DatatypeProperty .
+ex:event_date a owl:DatatypeProperty .
+ex:expiry a owl:DatatypeProperty .
+ex:id a owl:DatatypeProperty .
+ex:ingredient a owl:DatatypeProperty .
+ex:kg_per_serving a owl:DatatypeProperty .
+ex:label a owl:DatatypeProperty .
+ex:loaded a owl:DatatypeProperty .
+ex:name a owl:DatatypeProperty .
+ex:net_revenue a owl:DatatypeProperty .
+ex:observed_at a owl:DatatypeProperty .
+ex:origin a owl:DatatypeProperty .
+ex:qty a owl:DatatypeProperty .
+ex:qty_kg a owl:DatatypeProperty .
+ex:revenue a owl:DatatypeProperty .
+ex:rules a owl:DatatypeProperty .
+ex:severity a owl:DatatypeProperty .
+ex:source a owl:DatatypeProperty .
+ex:spend a owl:DatatypeProperty .
+ex:status a owl:DatatypeProperty .
+ex:store a owl:DatatypeProperty .
+ex:supplier a owl:DatatypeProperty .
+ex:tables a owl:DatatypeProperty .
+ex:temp_c a owl:DatatypeProperty .
+ex:text a owl:DatatypeProperty .
+ex:unit a owl:DatatypeProperty .
+ex:unit_cost a owl:DatatypeProperty .
+ex:unit_price a owl:DatatypeProperty .

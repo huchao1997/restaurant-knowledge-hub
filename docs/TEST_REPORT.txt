@@ -1,0 +1,20 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_01_seed_and_metrics (test_system.SystemTests.test_01_seed_and_metrics) ... ok
+test_02_store_filter (test_system.SystemTests.test_02_store_filter) ... ok
+test_03_expected_rules (test_system.SystemTests.test_03_expected_rules) ... ok
+test_04_graph_evidence_and_types (test_system.SystemTests.test_04_graph_evidence_and_types) ... ok
+test_05_ontology (test_system.SystemTests.test_05_ontology) ... ok
+test_06_import_idempotent (test_system.SystemTests.test_06_import_idempotent) ... ok
+test_07_import_atomic_invalid (test_system.SystemTests.test_07_import_atomic_invalid) ... ok
+test_08_import_conflict_rollback (test_system.SystemTests.test_08_import_conflict_rollback) ... ok
+test_09_review_persistence (test_system.SystemTests.test_09_review_persistence) ... ok
+test_10_agent (test_system.SystemTests.test_10_agent) ... ok
+test_11_invalid_numeric (test_system.SystemTests.test_11_invalid_numeric) ... ok
+test_12_cancelled_banquet_excluded (test_system.SystemTests.test_12_cancelled_banquet_excluded) ... ok
+test_13_policy_retrieval (test_system.SystemTests.test_13_policy_retrieval) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.649s
+
+OK

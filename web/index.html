@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>餐饮企业知识中枢 · 独立演示</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">知</span><div><strong>餐饮知识中枢</strong><small>ENTERPRISE KNOWLEDGE HUB</small></div></div>
+  <div class="nav-label">业务应用</div>
+  <nav>
+    <button class="nav active" data-tab="overview"><span>▦</span>经营总览</button>
+    <button class="nav" data-tab="risks"><span>⚑</span>异常预警</button>
+    <button class="nav" data-tab="agent"><span>✦</span>智能分析 Agent</button>
+  </nav>
+  <div class="nav-label">知识工程</div>
+  <nav>
+    <button class="nav" data-tab="ontology"><span>◇</span>领域本体</button>
+    <button class="nav" data-tab="knowledge"><span>▤</span>文档知识库</button>
+    <button class="nav" data-tab="graph"><span>◎</span>知识图谱</button>
+    <button class="nav" data-tab="sources"><span>⇄</span>数据融合</button>
+    <button class="nav" data-tab="audit"><span>≡</span>操作日志</button>
+  </nav>
+  <div class="sidebar-foot"><span class="online"></span> 本地演示环境 <small>所有经营数据均为合成样本<br>非同庆楼官方系统</small></div>
+</aside>
+<main>
+<header class="topbar"><div><h1 id="page-title">经营总览</h1><div id="page-sub" class="muted">跨系统经营分析与知识推理</div></div><div class="toolbar"><label>经营单元 <select id="store"><option value="all">全部经营单元</option></select></label><label>统计周期 <select id="days"><option value="30">近30日</option><option value="7">近7日</option></select></label><button class="btn ghost" id="refresh">刷新数据</button></div></header>
+<div class="notice"><strong>独立求职演示</strong><span>针对同庆楼 AI 知识工程师招聘场景设计；非官方、非真实业务数据，不连接生产系统。</span><span id="date" class="notice-date">模拟基准日 2026-12-24</span></div>
+<div id="view" aria-live="polite"></div>
+<footer>餐饮企业知识中枢 V1.0 · 模拟数据 · 业务规则可解释 · 人工复核</footer>
+</main>
+</div>
+<dialog id="detail"><div class="dialog-title"><h2 id="detail-title">详情</h2><button class="x" id="close-detail" aria-label="关闭">×</button></div><div id="detail-body"></div></dialog>
+<script src="/static/app.js" defer></script>
+</body></html>
